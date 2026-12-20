@@ -29,6 +29,10 @@ def entry_text() -> str:
     for needed in ("egg yolk", "noodles", "glossy golden sauce"):
         if needed not in LINE:
             raise ValueError(f"line is missing the upgrade: {needed}")
+    if LINE.count("egg yolk") != 1:
+        raise ValueError("line must name one single upgrade")
+    if not LINE.isascii() or "  " in LINE:
+        raise ValueError("line must be clean ASCII with single spaces")
     return f"{LINE}\n"
 
 
